@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: fct_order_lines
+    columns:
+      - name: channel
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['wix', 'trendyol']
+
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: order_date
+        tests:
+          - not_null
+
+      - name: usd_try
+        tests:
+          - not_null
+
+      - name: line_net_amount
+        tests:
+          - not_null

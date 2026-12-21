@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: kglam_raw
+    schema: kglam_raw
+    tables:
+      - name: wix_orders
+      - name: trendyol_orders
+      - name: usd_try_daily

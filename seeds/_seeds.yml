@@ -1,0 +1,44 @@
+version: 2
+
+seeds:
+  - name: yearly_costs
+    columns:
+      - name: year
+        tests:
+          - unique
+          - not_null
+
+  - name: product_costs
+    config:
+      column_types:
+        supplier_price_usd: numeric
+    columns:
+      - name: product_key
+        tests:
+          - unique
+          - not_null
+      - name: supplier_price_usd
+        tests:
+          - not_null
+
+  - name: product_mapping
+    config:
+      column_types:
+        source_value: string
+    columns:
+      - name: channel
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['wix', 'trendyol']
+      - name: source_value
+        tests:
+          - not_null
+      - name: product_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('product_costs')
+                field: product_key

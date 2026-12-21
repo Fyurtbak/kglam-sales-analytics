@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_wix_orders
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: payment_channel
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['online_card', 'offline']
+
+  - name: stg_trendyol_orders
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: order_date
+        tests:
+          - not_null
+
+      - name: net_amount
+        tests:
+          - not_null
+
+  - name: stg_usd_try_rates
+    columns:
+      - name: rate_date
+        tests:
+          - unique
+          - not_null
+
+      - name: usd_try
+        tests:
+          - not_null
